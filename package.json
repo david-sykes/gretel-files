@@ -1,6 +1,6 @@
 {
   "name": "gretel-files",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Portable version history for any folder.",
   "license": "MIT",
   "repository": "github:david-sykes/gretel-files",

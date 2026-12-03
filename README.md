@@ -65,13 +65,13 @@ You need [Node.js](https://nodejs.org) 20 or later. Gretel runs on Git, and ther
 **Option 1: Git included (recommended).** Gretel downloads its own copy of Git (about 150 MB), so you don't need to install anything else:
 
 ```sh
-npm install -g https://github.com/david-sykes/gretel-files/releases/download/v0.1.0/gretel-files-0.1.0.tgz
+npm install -g https://github.com/david-sykes/gretel-files/releases/download/v0.1.1/gretel-files-0.1.1.tgz
 ```
 
 **Option 2: Bring your own Git.** If you already have Git 2.34 or later (run `git --version` to check), add `--ignore-scripts` to skip the download. Gretel then uses your Git:
 
 ```sh
-npm install -g --ignore-scripts https://github.com/david-sykes/gretel-files/releases/download/v0.1.0/gretel-files-0.1.0.tgz
+npm install -g --ignore-scripts https://github.com/david-sykes/gretel-files/releases/download/v0.1.1/gretel-files-0.1.1.tgz
 ```
 
 Either way, check that it works:
