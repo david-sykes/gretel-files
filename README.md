@@ -10,30 +10,17 @@ Gretel Files is an open framework for portable versioning of any folder. It puts
 
 ## Problem statement
 
-The more I work with AI agents, the more I find myself producing complex projects made up of many files. This might be a small web app for exploring an idea, a presentation with lots of generated figures, a financial model spread across several linked spreadsheets, or a script with several large input and output CSVs.
+The more I work with AI agents, the more I find myself quickly producing complex projects made up of many files. This might be a small web app for exploring an idea, a presentation with lots of generated figures, a financial model spread across several spreadsheets, or a script with several large input and output CSVs.
 
-Agents change these projects faster than I can keep up. A dozen files change in a few minutes, and by the next day I can't remember which version of the chart used which data, or why the agent changed it. When I want to share the project, I zip it up and the history is gone.
+My agents make changes to these projects faster than I can keep up with and I struggle to remember what we changed and why. When I want to share a project, I typically zip it up and in doing so lose the history and context.
 
-The usual options don't fit:
+The standard set of tools that worked in the past don't work as well here:
 
 - **Zip files and shared drives** just keep the latest files and don't have the full history and context. Google Drive and Dropbox keep old copies of each file on its own, with no snapshot of the whole project and no note saying why it changed
-- **GitHub** is built for code. These projects are often large (100 MB or more), full of data and images, sometimes sensitive, and short-lived. And the people I want to share them with don't use Git, don't have a GitHub account and don't have Git installed
+- **GitHub** is built for code. These projects are often large (100 MB or more), full of data and images, sometimes sensitive, short-lived and so don't warrant a full GitHub repository to themselves. The people I want to share these projects with also don't use Git or have a GitHub account
 - **Agent reasoning** ends up in chat logs or a pile of `.md` files, separate from the work it explains
 
-So I built Gretel Files and made it open source. Gretel Files lets you checkpoint a whole folder in one command, with a note saying who changed what and why. It then packs the project and its full history into one file that you can send over email, Slack or WhatsApp, or drop in Google Drive. Whoever opens it gets the same folder with every version and every note.
-
-## Design principles
-
-Gretel Files is designed to be:
-
-- **Open:** Open source, forever. It is only valuable if lots of people adopt it.
-- **Flexible:** A project can contain any type of file, text or binary.
-- **Lightweight:** The goal is the minimum code and specification needed to make this work.
-- **Portable:** A `.gret` file can be shared like any other file.
-- **Human and agent collaborative:** Humans and agents can both add or edit files in a project, create checkpoints with notes, and read the checkpoint history.
-- **Quick to pick up:** A new human or agent opening a `.gret` project can quickly learn what has been done and why by reading the checkpoint notes.
-- **One simple history:** Each project has one line of versions, like the version history in Google Docs.
-- **Easy to get started:** You do need to install something, but dependencies are kept to a minimum.
+I built Gretel Files and made it open source to try and solve for these problems. Gretel Files lets you checkpoint a whole folder in one command, with a note explaining the changes. It then packs the project and its full history into one file that you can send over email, Slack or WhatsApp, or drop in Google Drive. Whoever opens it gets the same folder with every version and every note.
 
 ## How it works
 
@@ -175,6 +162,19 @@ Each `--meta` adds one line to the version. A key can repeat, for example 2 `sou
 For longer reasoning, add more lines to the note. The first line of the note is the short summary.
 
 The author, note and metadata are part of the version history, so they travel with the `.gret` file. Gretel records what the agent says, but it does not check it.
+
+## Design principles
+
+Gretel Files is designed to be:
+
+- **Open:** Open source, forever. It is only valuable if lots of people adopt it.
+- **Flexible:** A project can contain any type of file, text or binary.
+- **Lightweight:** The goal is the minimum code and specification needed to make this work.
+- **Portable:** A `.gret` file can be shared like any other file.
+- **Human and agent collaborative:** Humans and agents can both add or edit files in a project, create checkpoints with notes, and read the checkpoint history.
+- **Quick to pick up:** A new human or agent opening a `.gret` project can quickly learn what has been done and why by reading the checkpoint notes.
+- **One simple history:** Each project has one line of versions, like the version history in Google Docs.
+- **Easy to get started:** You do need to install something, but dependencies are kept to a minimum.
 
 ## Why not just use Git?
 
