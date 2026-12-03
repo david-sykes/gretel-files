@@ -65,13 +65,13 @@ You need [Node.js](https://nodejs.org) 20 or later. Gretel runs on Git, and ther
 **Option 1: Git included (recommended).** Gretel downloads its own copy of Git (about 150 MB), so you don't need to install anything else:
 
 ```sh
-npm install -g https://github.com/david-sykes/gretel-files/releases/download/v0.1.1/gretel-files-0.1.1.tgz
+npm install -g https://github.com/david-sykes/gretel-files/releases/latest/download/gretel-files.tgz
 ```
 
 **Option 2: Bring your own Git.** If you already have Git 2.34 or later (run `git --version` to check), add `--ignore-scripts` to skip the download. Gretel then uses your Git:
 
 ```sh
-npm install -g --ignore-scripts https://github.com/david-sykes/gretel-files/releases/download/v0.1.1/gretel-files-0.1.1.tgz
+npm install -g --ignore-scripts https://github.com/david-sykes/gretel-files/releases/latest/download/gretel-files.tgz
 ```
 
 Either way, check that it works:
@@ -80,7 +80,7 @@ Either way, check that it works:
 gret --help
 ```
 
-To update Gretel, run the same install command with the newest release. To remove it, run `npm uninstall -g gretel-files`.
+These commands always install the [latest release](https://github.com/david-sykes/gretel-files/releases/latest). To update Gretel, run your install command again with `--prefer-online` added, so npm downloads the newest file. To remove Gretel, run `npm uninstall -g gretel-files`.
 
 ## Quick start
 
@@ -318,6 +318,15 @@ npm link   # optional: makes `gret` run your working copy
 ```
 
 The code is TypeScript, in `src/`: `project.ts` does the versioning and `cli.ts` is the `gret` command. The tests in `test/` use real Git in temporary folders. [FORMAT.md](FORMAT.md) states the rules for project folders and `.gret` files.
+
+To make a release (for maintainers), set the new version, push, wait for the tests to pass, then attach the packed file twice: once with the version in its name, and once as `gretel-files.tgz`, which the install commands download:
+
+```sh
+npm version 0.1.2 --no-git-tag-version   # then commit and push
+npm pack
+cp gretel-files-0.1.2.tgz gretel-files.tgz
+gh release create v0.1.2 gretel-files-0.1.2.tgz gretel-files.tgz
+```
 
 To report a security problem, see [SECURITY.md](SECURITY.md).
 
