@@ -60,36 +60,49 @@ The history is one straight line, and you can go back to any version with `gret 
 
 ## Install
 
-You need [Node.js](https://nodejs.org) 20 or later. Gretel brings its own copy of Git, so you don't need to install Git.
+You need [Node.js](https://nodejs.org) 20 or later. Gretel runs on Git, and there are two ways to install it:
 
-1. Install Gretel from the latest release:
+**Option 1: Git included (recommended).** Gretel downloads its own copy of Git (about 150 MB), so you don't need to install anything else:
 
-   ```sh
-   npm install -g https://github.com/david-sykes/gretel-files/releases/download/v0.1.0/gretel-files-0.1.0.tgz
-   ```
+```sh
+npm install -g https://github.com/david-sykes/gretel-files/releases/download/v0.1.0/gretel-files-0.1.0.tgz
+```
 
-2. Check that it works:
-
-   ```sh
-   gret --help
-   ```
-
-If you already have Git (2.34 or later), you can skip Gretel's own copy, which takes about 150 MB. Add `--ignore-scripts` to step 1:
+**Option 2: Bring your own Git.** If you already have Git 2.34 or later (run `git --version` to check), add `--ignore-scripts` to skip the download. Gretel then uses your Git:
 
 ```sh
 npm install -g --ignore-scripts https://github.com/david-sykes/gretel-files/releases/download/v0.1.0/gretel-files-0.1.0.tgz
 ```
 
-To update Gretel, run step 1 with the newest release. To remove it, run `npm uninstall -g gretel-files`.
+Either way, check that it works:
+
+```sh
+gret --help
+```
+
+To update Gretel, run the same install command with the newest release. To remove it, run `npm uninstall -g gretel-files`.
 
 ## Quick start
 
-Start tracking a folder. This records version 1:
+### Start a new project
+
+`gret init` with a folder name creates the folder and records version 1:
 
 ```sh
 gret init market-study
 cd market-study
 ```
+
+### Or track a folder you already have
+
+Go into the folder and run `gret init` with no name. Version 1 holds every file that is already there:
+
+```sh
+cd market-study
+gret init
+```
+
+### Then
 
 Add or edit some files in your usual apps, then see what changed:
 
