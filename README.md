@@ -80,15 +80,6 @@ If you already have Git (2.34 or later), you can skip Gretel's own copy, which t
 npm install -g --ignore-scripts https://github.com/david-sykes/gretel-files/releases/download/v0.1.0/gretel-files-0.1.0.tgz
 ```
 
-If step 1 fails with a permission error (`EACCES`), tell npm to install into your own folder, then run step 1 again:
-
-```sh
-npm config set prefix ~/.npm-global
-export PATH="$HOME/.npm-global/bin:$PATH"
-```
-
-To keep the `PATH` setting, add the `export` line to your `~/.zshrc` or `~/.bashrc`.
-
 To update Gretel, run step 1 with the newest release. To remove it, run `npm uninstall -g gretel-files`.
 
 ## Quick start
