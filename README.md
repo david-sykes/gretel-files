@@ -20,7 +20,7 @@ The usual options don't fit:
 - **GitHub** is built for code. These projects are often large (100 MB or more), full of data and images, sometimes sensitive, and short-lived. And the people I want to share them with don't use Git, don't have a GitHub account and don't have Git installed
 - **Agent reasoning** ends up in chat logs or a pile of `.md` files, separate from the work it explains
 
-So I built Gretel Files and made it open source. Gretel Files lets you checkpoint a whole folder in one command, with a note saying who changed what and why. It then packs the project and its full history into one file that you can send over email, Slack or WhatsApp, or drop in Google Drive. Whoever opens it gets the same folder, every version and every note.
+So I built Gretel Files and made it open source. Gretel Files lets you checkpoint a whole folder in one command, with a note saying who changed what and why. It then packs the project and its full history into one file that you can send over email, Slack or WhatsApp, or drop in Google Drive. Whoever opens it gets the same folder with every version and every note.
 
 ## Design principles
 
