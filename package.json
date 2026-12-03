@@ -21,7 +21,7 @@
     "prepare": "tsc",
     "test": "tsc && node --test"
   },
-  "dependencies": {
+  "optionalDependencies": {
     "dugite": "^3.3.3"
   },
   "devDependencies": {

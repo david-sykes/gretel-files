@@ -3,7 +3,6 @@ import { spawn } from "node:child_process";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { setupEnvironment } from "dugite";
 
 export const GRET = ".gret";
 const FALLBACK_EMAIL = "gretel@localhost";
@@ -15,13 +14,15 @@ const STAGE_PATHS = [".", ":(exclude,glob)**/.gret/**", ":(exclude,glob)**/.git/
   ":(exclude,glob)**/.DS_Store", ":(exclude,glob)**/Thumbs.db"];
 // Turn off every Git setting that can change a file's bytes, whatever .gitattributes says.
 const ATTRIBUTES = "* -text -eol -filter -ident -working-tree-encoding\n";
+// Sent with every Git command (as -c), so they win over anything in .gret/config.
 const SETTINGS: Record<string, string> = {
   "core.autocrlf": "false",
   "core.safecrlf": "false",
   "core.hooksPath": DEVNULL,
   "core.quotePath": "false",
+  "core.fsmonitor": "false", // never start a file-watching program
   "commit.gpgSign": "false",
-  "gc.auto": "0",
+  "gc.auto": "0", // Gretel packs the history itself, after every checkpoint
   "trailer.ifExists": "add", // keep repeated metadata lines
   "fetch.fsckObjects": "true", // check every object when unpacking
   "maintenance.auto": "false",
@@ -52,10 +53,15 @@ let dugiteGit: string | null | undefined;
 /** The Git program and environment: dugite's own Git, else the computer's. Never the user's Git setup. */
 function gitProgram(extra: Record<string, string> = {}) {
   const clean: Record<string, string> = {};
-  for (const [k, v] of Object.entries(process.env)) if (v !== undefined && !k.toUpperCase().startsWith("GIT_")) clean[k] = v;
+  for (const [k, v] of Object.entries(process.env)) {
+    const key = k.toUpperCase();
+    if (v !== undefined && !key.startsWith("GIT_") && key !== "LOCAL_GIT_DIRECTORY") clean[k] = v;
+  }
   let file = "git";
   let env: Record<string, string | undefined> = clean;
   try {
+    // dugite is optional (npm install --omit=optional skips it). Without it, Gretel uses the computer's Git.
+    const { setupEnvironment } = require("dugite") as typeof import("dugite");
     const setup = setupEnvironment({}, clean);
     if (dugiteGit === undefined) dugiteGit = fs.existsSync(setup.gitLocation) ? setup.gitLocation : null;
     if (dugiteGit) ({ env } = setup), (file = dugiteGit);
@@ -68,7 +74,8 @@ function gitProgram(extra: Record<string, string> = {}) {
 /** Run Git on the project at root, isolated from the user's Git setup. Resolves to stdout as text. */
 export function git(root: string, args: string[], opts: { env?: Record<string, string>; ok?: number[] } = {}): Promise<string> {
   const { file, env } = gitProgram(opts.env);
-  const cmd = [`--git-dir=${path.join(root, GRET)}`, `--work-tree=${root}`, ...args];
+  const settings = Object.entries(SETTINGS).flatMap(([key, value]) => ["-c", `${key}=${value}`]);
+  const cmd = [`--git-dir=${path.join(root, GRET)}`, `--work-tree=${root}`, ...settings, ...args];
   return new Promise((resolve, reject) => {
     const child = spawn(file, cmd, { cwd: root, env, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
     const out: Buffer[] = [];
@@ -194,7 +201,6 @@ export class Project {
   private async createRepo() {
     await this.git(["init", "-q", "-b", "main", "--template="]);
     await this.git(["config", "--unset", "core.worktree"], { ok: [0, 5] }); // 5: not set
-    for (const [key, value] of Object.entries(SETTINGS)) await this.git(["config", key, value]);
     const info = path.join(this.root, GRET, "info");
     fs.mkdirSync(info, { recursive: true });
     fs.writeFileSync(path.join(info, "attributes"), ATTRIBUTES);

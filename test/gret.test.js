@@ -267,6 +267,33 @@ test("an outer Git repository is untouched", async () => {
   assert.deepEqual(await tracked(Project.open(projectDir)), ["data.csv"]);
 });
 
+test("a hostile .gret/config changes nothing", { skip: WIN && "uses shell scripts" }, async () => {
+  const { dir, folder, at } = setup();
+  await Project.init(folder);
+  const config = fs.readFileSync(at(".gret", "config"), "utf8");
+  assert.ok(!config.includes("autocrlf") && !config.includes("hooksPath")); // settings are sent, not stored
+  const marker = path.join(dir, "fsmonitor-ran");
+  const monitor = path.join(dir, "monitor.sh");
+  write(monitor, `#!/bin/sh\ntouch '${marker}'\nexit 1\n`);
+  fs.chmodSync(monitor, 0o755);
+  fs.mkdirSync(path.join(dir, "hooks"));
+  write(path.join(dir, "hooks", "pre-commit"), "#!/bin/sh\nexit 1\n");
+  fs.chmodSync(path.join(dir, "hooks", "pre-commit"), 0o755);
+  const gitDir = `--git-dir=${at(".gret")}`;
+  plainGit(folder, gitDir, "config", "core.autocrlf", "true");
+  plainGit(folder, gitDir, "config", "core.hooksPath", path.join(dir, "hooks"));
+  plainGit(folder, gitDir, "config", "core.fsmonitor", monitor);
+  plainGit(folder, gitDir, "--work-tree=.", "status"); // plain Git does run the program...
+  assert.ok(fs.existsSync(marker));
+  fs.unlinkSync(marker);
+  const crlf = Buffer.from("one\r\ntwo\r\n");
+  write(at("notes.txt"), crlf);
+  const r = await Project.open(folder).checkpoint("Add notes"); // ...Gretel does not
+  assert.equal(r.version, 2);
+  assert.ok(!fs.existsSync(marker));
+  assert.deepEqual(Buffer.from(await git(folder, ["cat-file", "blob", "HEAD:notes.txt"]), "utf8"), crlf);
+});
+
 // D. Diff and restore
 
 async function threeVersions() {

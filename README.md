@@ -74,6 +74,12 @@ You need [Node.js](https://nodejs.org) 20 or later. Gretel brings its own copy o
    gret --help
    ```
 
+If you already have Git (2.34 or later), you can skip Gretel's own copy, which takes about 150 MB. Add `--ignore-scripts` to step 1:
+
+```sh
+npm install -g --ignore-scripts https://github.com/david-sykes/gretel-files/releases/download/v0.1.0/gretel-files-0.1.0.tgz
+```
+
 If step 1 fails with a permission error (`EACCES`), tell npm to install into your own folder, then run step 1 again:
 
 ```sh
@@ -226,7 +232,7 @@ Gretel uses [Git](https://git-scm.com), the most widely used version control sys
 
 - The hidden `.gret/` folder is a standard Git repository.
 - A `.gret` file is a standard [Git bundle](https://git-scm.com/docs/git-bundle).
-- Gretel brings its own copy of Git, from [dugite](https://github.com/desktop/dugite). If that copy is missing (for example, a company network blocked the download), Gretel uses the Git on your computer (2.34 or later). If there is no Git at all, `gret` says so.
+- Gretel brings its own copy of Git, from [dugite](https://github.com/desktop/dugite). If that copy is missing (you installed with `--ignore-scripts`, or a company network blocked the download), Gretel uses the Git on your computer (2.34 or later). If there is no Git at all, `gret` says so.
 - Gretel has no branches. A project has one line of versions.
 
 If Gretel ever disappears, plain Git can still open your files:
@@ -253,11 +259,11 @@ Gretel refuses to start a project inside another Gretel project.
 
 **Fixed settings.** Your own Git settings cannot change how Gretel stores your files:
 
-- Gretel ignores your personal and system-wide Git settings. It writes its own settings into `.gret/` when it creates or unpacks a project, because a `.gret` file does not carry settings.
+- Gretel ignores your personal and system-wide Git settings. It sends its own settings with every Git command, so they win over anything in the project's `.gret/config` file too.
 - Gretel turns off line-ending conversion, file filters and every other setting that can change a file's bytes. This includes rules in any `.gitattributes` file in your project. Each file comes back exactly as you saved it.
 - Gretel turns off hooks (scripts that Git can run automatically) and Git's own automatic clean-up. Instead, Gretel packs the history after every checkpoint (`git gc`), so Git stores each version as the differences from the one before and the `.gret/` folder stays close to the size of a `.gret` file.
 
-**A clean environment.** Before each Git command, Gretel removes every `GIT_*` environment variable, because these variables can point Git at a different repository or settings. Then Gretel sets only the variables it needs, for example to block password prompts. Gretel never connects to a network.
+**A clean environment.** Before each Git command, Gretel removes every `GIT_*` environment variable (and `LOCAL_GIT_DIRECTORY`), because these variables can point Git at a different repository or settings. Then Gretel sets only the variables it needs, for example to block password prompts. Gretel never connects to a network.
 
 ### Using Gretel from your own code
 

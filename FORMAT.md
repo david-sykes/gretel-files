@@ -9,13 +9,14 @@ Format version: 1.
 A project is a folder with a `.gret/` folder at its top level.
 
 - `.gret/` is a Git directory (SHA-1 object format), with the project folder as its working tree.
-- Gretel runs Git with these settings in `.gret/config`:
+- Gretel passes these settings to Git with every command (`git -c KEY=VALUE`), so they win over anything in `.gret/config`. It does not store them in `.gret/config`, which holds only what `git init` writes:
 
   | Setting | Value | Why |
   |---|---|---|
   | `core.autocrlf`, `core.safecrlf` | `false` | Never change line endings |
   | `core.hooksPath` | the null device | Run no hooks |
   | `core.quotePath` | `false` | Show non-ASCII file names as they are |
+  | `core.fsmonitor` | `false` | Never start a file-watching program |
   | `commit.gpgSign` | `false` | Never ask for a signing key |
   | `gc.auto`, `maintenance.auto` | `0`, `false` | Gretel packs the history itself, after every checkpoint |
   | `trailer.ifExists` | `add` | Keep repeated metadata keys |
@@ -23,7 +24,7 @@ A project is a folder with a `.gret/` folder at its top level.
   | `user.name`, `user.email` | `Gretel`, `gretel@localhost` | The committer of every version |
 
 - `.gret/info/attributes` holds one line: `* -text -eol -filter -ident -working-tree-encoding`. This stops Git from changing any file's bytes, whatever a `.gitattributes` file in the project says.
-- Gretel ignores the user's own Git setup: it removes every `GIT_*` environment variable, and it reads no system or global Git config.
+- Gretel ignores the user's own Git setup: it removes every `GIT_*` environment variable (and `LOCAL_GIT_DIRECTORY`), and it reads no system or global Git config.
 
 ## 2. What a version holds
 
