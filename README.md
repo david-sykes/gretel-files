@@ -10,24 +10,17 @@ Gretel Files is an open framework for portable versioning of any folder. It puts
 
 ## Problem statement
 
-The more I work with AI agents, the more I find myself producing complex projects made up of many files. This might be a small web app for exploring an idea, a presentation with lots of generated figures, or a script with several large input and output CSVs.
+The more I work with AI agents, the more I find myself producing complex projects made up of many files. This might be a small web app for exploring an idea, a presentation with lots of generated figures, a financial model spread across several linked spreadsheets, or a script with several large input and output CSVs.
 
-I want to be able to:
+Agents change these projects faster than I can keep up. A dozen files change in a few minutes, and by the next day I can't remember which version of the chart used which data, or why the agent changed it. When I want to share the project, I zip it up and the history is gone.
 
-- Back these projects up somewhere in the cloud
-- Keep track of the version history and change notes, as agents edit things faster than I can keep up
-- Share these projects with colleagues over ordinary channels like email, Slack and WhatsApp
-- Store the agents' logic and reasoning along with the project
+The usual options don't fit:
 
-GitHub is often not the right tool for this, because:
+- **Zip files and shared drives** just keep the latest files and don't have the full history and context. Google Drive and Dropbox keep old copies of each file on its own, with no snapshot of the whole project and no note saying why it changed
+- **GitHub** is built for code. These projects are often large (100 MB or more), full of data and images, sometimes sensitive, and short-lived. And the people I want to share them with don't use Git, don't have a GitHub account and don't have Git installed
+- **Agent reasoning** ends up in chat logs or a pile of `.md` files, separate from the work it explains
 
-- These projects are often large (100 MB or more) and full of data or image files
-- These projects might contain sensitive information I don't want to push to GitHub
-- These projects are often short-lived and don't warrant a Git repository of their own
-- The people I want to share them with aren't GitHub users. Outside the tech bubble, most computer users don't use Git, don't have a GitHub account and don't have Git installed
-- It's difficult to attach an agent's full reasoning to a repository without a pile of `.md` files
-
-So I built Gretel Files and made it open source. It is a lightweight wrapper around any folder. It tracks versions, diffs and change notes, and it packs a versioned project into one file that is easy to share.
+So I built Gretel Files and made it open source. Gretel Files lets you checkpoint a whole folder in one command, with a note saying who changed what and why. It then packs the project and its full history into one file that you can send over email, Slack or WhatsApp, or drop in Google Drive. Whoever opens it gets the same folder, every version and every note.
 
 ## Design principles
 
