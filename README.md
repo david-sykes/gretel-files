@@ -319,14 +319,15 @@ npm link   # optional: makes `gret` run your working copy
 
 The code is TypeScript, in `src/`: `project.ts` does the versioning and `cli.ts` is the `gret` command. The tests in `test/` use real Git in temporary folders. [FORMAT.md](FORMAT.md) states the rules for project folders and `.gret` files.
 
-To make a release (for maintainers), set the new version, push, wait for the tests to pass, then attach the packed file twice: once with the version in its name, and once as `gretel-files.tgz`, which the install commands download:
+To make a release (for maintainers), set the new version, commit and push, then push a tag with the same version:
 
 ```sh
 npm version 0.1.2 --no-git-tag-version   # then commit and push
-npm pack
-cp gretel-files-0.1.2.tgz gretel-files.tgz
-gh release create v0.1.2 gretel-files-0.1.2.tgz gretel-files.tgz
+git tag v0.1.2
+git push origin v0.1.2
 ```
+
+The `release` workflow then runs the tests, checks that the tag matches `package.json`, and creates the GitHub release with 2 files: `gretel-files-0.1.2.tgz` and `gretel-files.tgz`, which the install commands download. Edit the release notes on GitHub afterwards.
 
 To report a security problem, see [SECURITY.md](SECURITY.md).
 
