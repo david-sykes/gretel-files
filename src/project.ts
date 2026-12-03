@@ -60,7 +60,7 @@ function gitProgram(extra: Record<string, string> = {}) {
   let file = "git";
   let env: Record<string, string | undefined> = clean;
   try {
-    // dugite is optional (npm install --omit=optional skips it). Without it, Gretel uses the computer's Git.
+    // dugite may be missing, or installed without its Git (npm install --ignore-scripts). Then Gretel uses the computer's Git.
     const { setupEnvironment } = require("dugite") as typeof import("dugite");
     const setup = setupEnvironment({}, clean);
     if (dugiteGit === undefined) dugiteGit = fs.existsSync(setup.gitLocation) ? setup.gitLocation : null;
