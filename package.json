@@ -1,0 +1,31 @@
+{
+  "name": "gretel-files",
+  "version": "0.1.0",
+  "description": "Portable version history for any folder.",
+  "license": "MIT",
+  "repository": "github:david-sykes/gretel-files",
+  "bin": {
+    "gret": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "FORMAT.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "test": "tsc && node --test"
+  },
+  "dependencies": {
+    "dugite": "^3.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^7.0.2"
+  }
+}

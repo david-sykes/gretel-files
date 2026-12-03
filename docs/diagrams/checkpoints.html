@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 1200px; }
+  .grid { display: grid; grid-template-columns: 410px 330px 1fr; column-gap: 28px; }
+  .head { font-size: 13px; font-weight: 600; color: #59636e; text-transform: uppercase; letter-spacing: 0.05em; padding: 0 4px 10px; }
+  .row { display: contents; }
+  .cell { padding: 16px 4px; border-top: 1.5px solid #d1d9e0; }
+  .step { display: flex; gap: 14px; }
+  .num {
+    flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1f2328; color: #fff;
+    font: 600 15px/30px -apple-system, sans-serif; text-align: center;
+  }
+  .what { font-size: 15px; }
+  .what code { display: inline-block; white-space: nowrap; margin-top: 6px; font-size: 13.5px; background: #ffffff; border: 1px solid #d1d9e0; border-radius: 6px; padding: 3px 7px; }
+  .tree { font: 14.5px/1.75 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .f { display: flex; align-items: center; gap: 10px; }
+  .tag { font: 600 12px -apple-system, sans-serif; border-radius: 10px; padding: 1px 8px; }
+  .ok { color: #1a7f37; }
+  .new, .edit { background: #fff1e0; color: #b45309; border: 1px solid #f3c48b; }
+  .hist { font-size: 14.5px; line-height: 1.75; }
+  .v { display: flex; gap: 10px; align-items: baseline; }
+  .vn { font-weight: 600; width: 24px; }
+  .who { color: #59636e; font-size: 13px; }
+  .v.latest { font-weight: 600; }
+  .pending { color: #b45309; font-weight: 600; font-size: 13.5px; margin-top: 4px; }
+  .legend { display: flex; gap: 22px; font-size: 13.5px; color: #59636e; margin-top: 14px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="title">A worked example</div>
+  <div class="grid">
+    <div class="head">What happens</div><div class="head">Project folder</div><div class="head">Version history</div>
+
+    <div class="row">
+      <div class="cell step"><div class="num">1</div><div class="what">You start tracking a folder.<br><code>gret init market-study</code></div></div>
+      <div class="cell tree">
+        market-study/
+        <div class="f">├─ analysis.py <span class="tag ok">✓</span></div>
+        <div class="f">└─ data.csv <span class="tag ok">✓</span></div>
+      </div>
+      <div class="cell hist">
+        <div class="v latest"><span class="vn">1</span>Initial files <span class="who">alex</span></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="cell step"><div class="num">2</div><div class="what">You add slides and fix some data in your usual apps.</div></div>
+      <div class="cell tree">
+        market-study/
+        <div class="f">├─ analysis.py <span class="tag ok">✓</span></div>
+        <div class="f">├─ data.csv <span class="tag edit">edited</span></div>
+        <div class="f">└─ slides.pptx <span class="tag new">new</span></div>
+      </div>
+      <div class="cell hist">
+        <div class="v"><span class="vn">1</span>Initial files <span class="who">alex</span></div>
+        <div class="pending">2 files not checkpointed yet</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="cell step"><div class="num">3</div><div class="what">You record a checkpoint.<br><code>gret checkpoint -m "Add first slides" \<br>&nbsp;&nbsp;--author alex</code></div></div>
+      <div class="cell tree">
+        market-study/
+        <div class="f">├─ analysis.py <span class="tag ok">✓</span></div>
+        <div class="f">├─ data.csv <span class="tag ok">✓</span></div>
+        <div class="f">└─ slides.pptx <span class="tag ok">✓</span></div>
+      </div>
+      <div class="cell hist">
+        <div class="v latest"><span class="vn">2</span>Add first slides <span class="who">alex</span></div>
+        <div class="v"><span class="vn">1</span>Initial files <span class="who">alex</span></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="cell step"><div class="num">4</div><div class="what">An agent adds a chart and updates the analysis.</div></div>
+      <div class="cell tree">
+        market-study/
+        <div class="f">├─ analysis.py <span class="tag edit">edited</span></div>
+        <div class="f">├─ data.csv <span class="tag ok">✓</span></div>
+        <div class="f">├─ slides.pptx <span class="tag ok">✓</span></div>
+        <div class="f">└─ figures/sales.png <span class="tag new">new</span></div>
+      </div>
+      <div class="cell hist">
+        <div class="v"><span class="vn">2</span>Add first slides <span class="who">alex</span></div>
+        <div class="v"><span class="vn">1</span>Initial files <span class="who">alex</span></div>
+        <div class="pending">2 files not checkpointed yet</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="cell step"><div class="num">5</div><div class="what">The agent records a checkpoint with its own name.<br><code>gret checkpoint -m "Add regional chart" \<br>&nbsp;&nbsp;--author chart-agent</code></div></div>
+      <div class="cell tree">
+        market-study/
+        <div class="f">├─ analysis.py <span class="tag ok">✓</span></div>
+        <div class="f">├─ data.csv <span class="tag ok">✓</span></div>
+        <div class="f">├─ slides.pptx <span class="tag ok">✓</span></div>
+        <div class="f">└─ figures/sales.png <span class="tag ok">✓</span></div>
+      </div>
+      <div class="cell hist">
+        <div class="v latest"><span class="vn">3</span>Add regional chart <span class="who">chart-agent</span></div>
+        <div class="v"><span class="vn">2</span>Add first slides <span class="who">alex</span></div>
+        <div class="v"><span class="vn">1</span>Initial files <span class="who">alex</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><span class="tag ok">✓</span> in the latest version</span>
+    <span><span class="tag new">new</span> <span class="tag edit">edited</span> not checkpointed yet (<code>gret status</code> lists these)</span>
+  </div>
+</div>
+</body>
+</html>

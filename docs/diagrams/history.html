@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 1200px; }
+  .timeline { position: relative; height: 200px; }
+  .rail { position: absolute; left: 90px; right: 90px; top: 110px; height: 3px; background: #1f2328; }
+  .v { position: absolute; top: 88px; width: 220px; margin-left: -110px; text-align: center; }
+  .dot {
+    width: 48px; height: 48px; border-radius: 50%; margin: 0 auto;
+    background: #ffffff; border: 3px solid #1f2328;
+    font: 600 18px/42px -apple-system, sans-serif;
+  }
+  .v.restore .dot { border-color: #b45309; color: #b45309; background: #fff7ed; }
+  .note { margin-top: 12px; font-size: 15px; font-weight: 600; }
+  .who { font-size: 13px; color: #59636e; margin-top: 2px; }
+  svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  .label { position: absolute; top: 4px; font-size: 14px; color: #b45309; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="title">One line of versions</div>
+  <div class="timeline">
+    <div class="rail"></div>
+    <svg width="1136" height="250">
+      <!-- dashed arc from version 3 to version 5 -->
+      <path d="M 568 84 C 640 10, 900 10, 976 84" fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 6"/>
+      <path d="M 976 84 l -12 -6 l 3 12 z" fill="#b45309"/>
+    </svg>
+    <div class="label" style="left: 690px">copies version 3 forward</div>
+
+    <div class="v" style="left: 160px"><div class="dot">1</div><div class="note">Initial files</div><div class="who">you</div></div>
+    <div class="v" style="left: 364px"><div class="dot">2</div><div class="note">Clean the sales data</div><div class="who">cleaning-agent</div></div>
+    <div class="v" style="left: 568px"><div class="dot">3</div><div class="note">Add regional figures</div><div class="who">chart-agent</div></div>
+    <div class="v" style="left: 772px"><div class="dot">4</div><div class="note">Rewrite the slides</div><div class="who">slides-agent</div></div>
+    <div class="v restore" style="left: 976px"><div class="dot">5</div><div class="note">Restore version 3</div><div class="who">you</div></div>
+  </div>
+  <div class="caption">Each checkpoint adds a version with a note. Restore adds a new version too, so version 4 is never lost.</div>
+</div>
+</body>
+</html>
